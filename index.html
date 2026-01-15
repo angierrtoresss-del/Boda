@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boda de Guadalupe & Jaime</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Great+Vibes&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --oro-suave: #d4af37;
+            --oro-brillante: #f9e29d;
+            --champagne: #f7e7ce;
+            --blanco-perla: #fdfdfd;
+            --texto-oscuro: #4a4a4a;
+            --rojo-pasion: #b22222; /* Nuevo color rojo elegante */
+            --palo-rosa: #fff0f5;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--blanco-perla);
+            background-image: 
+                linear-gradient(135deg, rgba(255,255,255,0.8) 0%, rgba(240,240,240,0.5) 50%, rgba(255,255,255,0.8) 100%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath d='M10 10 Q 50 10 90 90' stroke='%23e5e5e5' fill='none'/%3E%3C/svg%3E");
+            font-family: 'Montserrat', sans-serif;
+            color: var(--texto-oscuro);
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        /* --- Decoración de Laureles --- */
+        .laurel {
+            position: fixed;
+            width: 80px;
+            height: 80px;
+            z-index: 100;
+            pointer-events: none;
+            opacity: 0.8;
+        }
+        .top-left { top: 10px; left: 10px; }
+        .top-right { top: 10px; right: 10px; transform: scaleX(-1); }
+        .bottom-left { bottom: 10px; left: 10px; transform: scaleY(-1); }
+        .bottom-right { bottom: 10px; right: 10px; transform: scale(-1); }
+
+        /* --- Animación de Pétalos Rojos --- */
+        .petalo {
+            position: fixed;
+            background-color: var(--rojo-pasion); /* Cambiado a rojo */
+            border-radius: 150% 0 150% 0;
+            z-index: 99;
+            pointer-events: none;
+            animation: caer linear infinite;
+        }
+
+        @keyframes caer {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.7; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- Secciones --- */
+        section {
+            padding: 60px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Portada --- */
+        .hero {
+            background: radial-gradient(circle, rgba(255,255,255,0) 0%, rgba(247,231,206,0.3) 100%);
+        }
+
+        .monograma {
+            width: 150px;
+            height: 150px;
+            margin-bottom: 20px;
+            animation: pulso 4s infinite ease-in-out;
+        }
+
+        @keyframes pulso {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: var(--rojo-pasion); /* Cambiado a rojo */
+            margin: 10px 0;
+            background: linear-gradient(to right, #800000, #ff4d4d, #b22222, #ff4d4d, #800000);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: brillo 3s infinite linear;
+            background-size: 200% auto;
+        }
+
+        @keyframes brillo {
+            to { background-position: 200% center; }
+        }
+
+        .serif-text {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin: 15px 0;
+        }
+
+        /* --- Separadores --- */
+        .separador {
+            width: 200px;
+            height: 30px;
+            margin: 20px auto;
+        }
+
+        /* --- Cuenta Regresiva --- */
+        .countdown {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .time-box {
+            background: rgba(178, 34, 34, 0.05); /* Fondo rojizo sutil */
+            padding: 10px;
+            border-radius: 5px;
+            min-width: 60px;
+            border: 1px solid var(--rojo-pasion);
+        }
+        .time-box span { display: block; font-weight: bold; font-size: 1.2rem; color: var(--rojo-pasion); }
+
+        /* --- Información del Evento --- */
+        .info-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            max-width: 400px;
+            margin: 20px auto;
+            border: 1px solid var(--champagne);
+        }
+
+        /* --- Botones --- */
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: var(--rojo-pasion); /* Botones en rojo */
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(178, 34, 34, 0.3);
+        }
+        .btn:hover { transform: scale(1.05); background: #800000; }
+
+        .dress-code { font-size: 1.5rem; margin-top: 10px; }
+        .color-palette {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+        .color-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+        }
+
+        .bg-pattern {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            opacity: 0.05;
+        }
+    </style>
+</head>
+<body>
+
+    <svg class="bg-pattern" xmlns="http://www.w3.org/2000/svg" width="100" height="100">
+        <g stroke="#b22222" fill="none" stroke-width="0.5">
+            <circle cx="40" cy="50" r="20" />
+            <circle cx="60" cy="50" r="20" />
+        </g>
+    </svg>
+
+    <svg class="laurel top-left" viewBox="0 0 100 100">
+        <path d="M20,80 Q20,20 80,20 M20,80 Q15,40 50,30 M20,60 Q40,50 60,60" stroke="#b22222" fill="none" stroke-width="2"/>
+    </svg>
+    <svg class="laurel top-right" viewBox="0 0 100 100">
+        <path d="M20,80 Q20,20 80,20 M20,80 Q15,40 50,30 M20,60 Q40,50 60,60" stroke="#b22222" fill="none" stroke-width="2"/>
+    </svg>
+    <svg class="laurel bottom-left" viewBox="0 0 100 100">
+        <path d="M20,80 Q20,20 80,20 M20,80 Q15,40 50,30 M20,60 Q40,50 60,60" stroke="#b22222" fill="none" stroke-width="2"/>
+    </svg>
+    <svg class="laurel bottom-right" viewBox="0 0 100 100">
+        <path d="M20,80 Q20,20 80,20 M20,80 Q15,40 50,30 M20,60 Q40,50 60,60" stroke="#b22222" fill="none" stroke-width="2"/>
+    </svg>
+
+    <section class="hero visible">
+        <div class="monograma">
+            <svg viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="45" stroke="#b22222" fill="none" stroke-width="1"/>
+                <path d="M50 35 C 40 20, 10 30, 50 75 C 90 30, 60 20, 50 35" fill="rgba(178,34,34,0.1)" stroke="#b22222" stroke-width="0.5"/>
+                <text x="50%" y="55%" text-anchor="middle" font-family="'Great Vibes'" font-size="30" fill="#b22222">G & J</text>
+            </svg>
+        </div>
+        <p class="serif-text" style="color: var(--rojo-pasion);">“Un sí que trasciende el tiempo”</p>
+        <h1>Guadalupe & Jaime</h1>
+        <p class="serif-text">14 . Febrero . 2026</p>
+        
+        <div class="countdown" id="reloj">
+            <div class="time-box"><span id="days">00</span>Días</div>
+            <div class="time-box"><span id="hours">00</span>Hrs</div>
+            <div class="time-box"><span id="minutes">00</span>Min</div>
+            <div class="time-box"><span id="seconds">00</span>Seg</div>
+        </div>
+        <p style="margin-top: 20px; font-style: italic; color: var(--rojo-pasion);">❤️ Cada instante nos acerca a nuestro ‘sí’ ❤️</p>
+    </section>
+
+    <section id="evento">
+        <p class="serif-text">“El inicio de nuestra historia eterna”</p>
+        <svg class="separador" viewBox="0 0 200 30">
+            <path d="M0,15 H80 M120,15 H200 M90,15 Q100,0 110,15 Q100,30 90,15" stroke="#b22222" fill="none"/>
+        </svg>
+        
+        <div class="info-card">
+            <h2 class="serif-text" style="color: var(--rojo-pasion);">Ceremonia y Recepción</h2>
+            <p>Sábado 14 de Febrero, 2026</p>
+            <p><strong>6:00 PM</strong></p>
+            <br>
+            <p>📍 Cam. Viejo a San Pedro, 78439,</p>
+            <p>Soledad de Graciano Sánchez, S.L.P.</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=Cam.+Viejo+a+San+Pedro,+78439,+Soledad+de+Graciano+Sánchez,+S.L.P." target="_blank" class="btn">VER UBICACIÓN EN MAPS</a>
+        </div>
+
+        <div class="info-card">
+            <h2 class="serif-text" style="color: var(--rojo-pasion);">Código de Vestimenta</h2>
+            <p>Formal</p>
+            <div class="dress-code">🤵‍♂️ 👗</div>
+            <p style="font-size: 0.8rem; margin-top: 10px;">Agradecemos evitar los siguientes colores:</p>
+            <div class="color-palette">
+                <div class="color-circle" style="background: white;" title="Blanco"></div>
+                <div class="color-circle" style="background: #ff0000;" title="Rojo"></div>
+                <div class="color-circle" style="background: #f5f5dc;" title="Beige"></div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <p class="serif-text">“Tu presencia es nuestro mayor regalo”</p>
+        <div class="info-card">
+            <h2 class="serif-text" style="color: var(--rojo-pasion);">Mesa de Regalos</h2>
+            <p>Su cariño es lo más importante, pero si desean tener un detalle con nosotros, contaremos con un buzón para sobres en la recepción.</p>
+            <p style="font-size: 1.5rem; margin-top: 10px;">📩</p>
+        </div>
+
+        <div class="info-card" style="background: #fff5f5; border: 1px solid var(--rojo-pasion);">
+            <h2 class="serif-text" style="color: var(--rojo-pasion);">Confirmación</h2>
+            <p>Por favor, confirma tu asistencia antes del 31 de enero 2026.</p>
+            <a href="https://wa.me/524445199756?text=%C2%A1Hola!%20Confirmo%20mi%20asistencia%20a%20la%20boda%20de%20Guadalupe%20y%20Jaime.%20En%20total%20seremos%20%5B%20%5D%20personas." class="btn">CONFIRMAR POR WHATSAPP</a>
+        </div>
+        
+        <p style="margin-top: 40px; font-family: 'Great Vibes'; font-size: 2.5rem; color: var(--rojo-pasion);">¡Te esperamos!</p>
+    </section>
+
+    <script>
+        const fechaBoda = new Date('February 14, 2026 18:00:00').getTime();
+
+        function actualizarReloj() {
+            const ahora = new Date().getTime();
+            const diferencia = fechaBoda - ahora;
+            const d = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diferencia % (1000 * 60)) / 1000);
+            document.getElementById('days').innerText = d < 10 ? '0'+d : d;
+            document.getElementById('hours').innerText = h < 10 ? '0'+h : h;
+            document.getElementById('minutes').innerText = m < 10 ? '0'+m : m;
+            document.getElementById('seconds').innerText = s < 10 ? '0'+s : s;
+        }
+        setInterval(actualizarReloj, 1000);
+
+        function crearPetalo() {
+            const petalo = document.createElement('div');
+            petalo.className = 'petalo';
+            const size = Math.random() * 12 + 8 + 'px';
+            petalo.style.width = size;
+            petalo.style.height = size;
+            petalo.style.left = Math.random() * 100 + 'vw';
+            petalo.style.animationDuration = Math.random() * 3 + 5 + 's';
+            petalo.style.opacity = Math.random();
+            const shades = ['#800000', '#b22222', '#ff4d4d', '#a52a2a'];
+            petalo.style.backgroundColor = shades[Math.floor(Math.random() * shades.length)];
+            document.body.appendChild(petalo);
+            setTimeout(() => { petalo.remove(); }, 8000);
+        }
+        setInterval(crearPetalo, 400);
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section').forEach(section => observer.observe(section));
+    </script>
+</body>
+</html>
